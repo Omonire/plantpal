@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { loadPlants, savePlants, todayISO, needsWater } from '../lib/storage';
+import { loadPlants, savePlants, todayISO, needsWater, daysUntilWater } from '../lib/storage';
 import type { Plant } from '../types';
 import { findPlantInfo } from '../data/plants';
 
@@ -58,7 +58,7 @@ export default function PlantDetail() {
             </button>
           </div>
           <div className={`mt-2 text-sm ${due ? 'text-amber-600 font-medium' : 'text-gray-500'}`}>
-            {due ? 'Needs water now' : `Next water in ${plant.wateringIntervalDays - (new Date().getTime() - new Date(plant.lastWatered).getTime()) / 86400000 | 0} days`}
+            {due ? 'Needs water now' : `Next water in ${daysUntilWater(plant)} days`}
           </div>
         </div>
       </div>
